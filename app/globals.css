@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-mobile: 768px;
+  --breakpoint-mobilex: 881px;
+  --breakpoint-tablet: 1025px;
+  --breakpoint-tabletx: 1201px;
+  --breakpoint-laptop: 1367px;
+  --breakpoint-wide: 2400px;
+
+  --color-primary: #6b9daa;
+  --color-ink: #282828;
+  --color-heading: #2f3233;
+  --color-body: #3b3d42;
+  --color-night: #090e10;
+  --color-mist: #ececec;
+  --color-muted: #777777;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-kalista: var(--ff-kalista), sans-serif;
+  --font-gotham: var(--ff-gotham), sans-serif;
+  --font-gotham-bold: var(--ff-gotham-bold), sans-serif;
+  --font-proxima: var(--ff-proxima), sans-serif;
+  --font-montserrat: var(--ff-montserrat), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    font-family: var(--font-proxima);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+
+  p {
+    margin-bottom: 1em;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility boxed {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+
+  @media (width < 1367px) {
+    max-width: 999px;
+  }
+
+  @media (width < 1025px) {
+    max-width: 1140px;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-gotham);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 5.7px;
+  text-transform: uppercase;
+}
+
+@utility btn {
+  display: inline-block;
+  border-radius: 30px;
+  background-color: var(--color-primary);
+  font-family: var(--font-gotham);
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  transition: all 0.3s;
 }
